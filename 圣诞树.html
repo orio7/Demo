@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冬日告白</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  width:100vw;
+  height:100vh;
+  background:#000;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Segoe UI",serif;
+  color:#fff;
+  position:relative;
+}
+.snow-wrap{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.tree-text{
+  text-align:center;
+  line-height:1.8;
+  font-size:clamp(14px,3vw,20px);
+  text-shadow:0 0 12px #ffffffaa;
+  z-index:2;
+}
+.star{
+  font-size:36px;
+  animation:twinkleStar 1s infinite alternate;
+}
+@keyframes twinkleStar{
+  from{opacity:0.35; filter:blur(1px)}
+  to{opacity:1; filter:blur(0px)}
+}
+.snowflake{
+  position:absolute;
+  color:#fff;
+  user-select:none;
+  animation:shine 0.8s infinite alternate;
+}
+@keyframes shine{
+  0%{
+    opacity:0.3;
+    text-shadow: 0 0 3px #fff;
+  }
+  100%{
+    opacity:1;
+    text-shadow: 0 0 12px #fff, 0 0 24px #ffffff66;
+  }
+}
+</style>
+</head>
+<body>
+<div class="snow-wrap" id="snowBox"></div>
+<div class="tree-text">
+  <div class="star">★</div>
+  <br>()<br>love<br>我爱你<br>
+  I love you<br>
+  愿伴你朝夕<br>
+  I really like you<br>
+  雪替我说想你<br>
+  My winter needs you<br>
+  冬日里的心动全是你呀<br>
+  You are my warm winter<br>
+  愿每一个冬天都能伴你左右<br>
+  Winter is coming, and I miss you<br>
+  就算冬雪铺满整个人间少了你也毫无意义<br>
+  Through every cold winter, I love you<br>
+  即使冬天再冷也没关系 想到你连风都变得温柔了<br>
+  Without you, this long winter is meaningless<br>
+  世间所有的热闹都特别好可我最盼与你一起共度这余生<br>
+  I want to spend every winter of the rest of my life with you<br>
+  <br>我最亲爱的<br>
+  My favorite<br>
+  谢谢你乖乖<br>
+  good boy
+</div>
+
+<script>
+const snowBox = document.getElementById('snowBox');
+const snowList = ['❄','❉','✧','*'];
+
+function createSnow(){
+  const flake = document.createElement('div');
+  flake.className = 'snowflake';
+  flake.innerText = snowList[Math.floor(Math.random() * snowList.length)];
+  flake.style.fontSize = (Math.random() * 14 + 16) + 'px';
+  flake.style.left = Math.random() * 100 + 'vw';
+  // 随机闪动节奏，不会全部同步亮灭
+  flake.style.animationDuration = (Math.random() * 0.6 + 0.4) + 's';
+
+  let y = -10;
+  let x = parseFloat(flake.style.left);
+  const speedY = Math.random() * 0.7 + 0.3;
+  let swing = 0;
+  const swingSpeed = Math.random() * 0.03 + 0.01;
+
+  function fall(){
+    y += speedY;
+    swing += swingSpeed;
+    const offsetX = Math.sin(swing) * 1.2;
+    flake.style.top = y + 'vh';
+    flake.style.left = x + offsetX + 'vw';
+    if(y > 105){
+      flake.remove();
+    }else{
+      requestAnimationFrame(fall);
+    }
+  }
+  fall();
+  snowBox.appendChild(flake);
+}
+setInterval(createSnow,85);
+</script>
+</body>
+</html>
